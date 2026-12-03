@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habit Traffic &mdash; Use It with Claude</title>
+  <meta name="description" content="Connect Claude to Habit Traffic for Mac. Claude reads your habits and suggests changes, and nothing changes until you accept.">
+  <link rel="canonical" href="https://habittraffic.com/claude">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://habittraffic.com/claude">
+  <meta property="og:site_name" content="Habit Traffic">
+  <meta property="og:title" content="Habit Traffic &mdash; Use It with Claude">
+  <meta property="og:description" content="Connect Claude to Habit Traffic for Mac. Claude reads your habits and suggests changes, and nothing changes until you accept.">
+  <meta property="og:image" content="https://habittraffic.com/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green:#009900; --yellow:#E5BF00; --red:#CC0000; --purple:#8000CC;
+      --bg:#F7F6F2; --surf:#FFFFFF; --border:rgba(0,0,0,0.07); --border-med:rgba(0,0,0,0.11);
+      --text:#111110; --muted:#2E2E2D; --faint:#4A4A48; --dark:#111110;
+    }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+    html { -webkit-font-smoothing:antialiased; }
+    body {
+      background:var(--bg); color:var(--text);
+      font-family:'DM Sans', system-ui, sans-serif; line-height:1.65;
+    }
+    body::after {
+      content:''; position:fixed; inset:0; pointer-events:none; z-index:9000; opacity:0.035;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23g)'/%3E%3C/svg%3E");
+    }
+    .f-display { font-family:'Bebas Neue', sans-serif; line-height:0.92; letter-spacing:0.01em; }
+    .f-head { font-family:'Manrope', sans-serif; }
+    .wrap { max-width:720px; margin:0 auto; padding:0 24px; }
+    header { border-bottom:1px solid var(--border); background:var(--surf); }
+    header .wrap { display:flex; align-items:center; gap:12px; padding-top:18px; padding-bottom:18px; }
+    header img { width:34px; height:34px; border-radius:8px; }
+    header a.brand { font-family:'Manrope',sans-serif; font-weight:800; color:var(--text); text-decoration:none; font-size:17px; }
+    header nav { margin-left:auto; display:flex; gap:18px; }
+    header nav a { color:var(--faint); text-decoration:none; font-size:14.5px; }
+    header nav a:hover { color:var(--text); }
+    main { padding:56px 0 72px; }
+    h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(44px,8vw,68px); line-height:0.95; letter-spacing:0.01em; }
+    .lede { color:var(--muted); font-size:18px; margin-top:14px; }
+    .stamp { color:var(--faint); font-size:14px; margin-top:8px; }
+    h2 { font-family:'Manrope',sans-serif; font-weight:800; font-size:21px; margin:38px 0 10px; }
+    h3 { font-family:'Manrope',sans-serif; font-weight:700; font-size:16.5px; margin:22px 0 4px; }
+    p { color:var(--muted); margin:9px 0; }
+    ul { margin:10px 0 10px 22px; color:var(--muted); }
+    li { margin:6px 0; }
+    a { color:var(--text); }
+    .card {
+      background:var(--surf); border:1px solid var(--border-med); border-radius:16px;
+      padding:22px 24px; margin:26px 0;
+    }
+    .card.short p:first-child { margin-top:0; }
+    .lights { display:flex; gap:7px; margin-bottom:14px; }
+    .lights span { width:11px; height:11px; border-radius:50%; display:block; }
+    .btn {
+      display:inline-block; background:var(--dark); color:#fff; text-decoration:none;
+      font-family:'Manrope',sans-serif; font-weight:700; font-size:15px;
+      padding:13px 22px; border-radius:11px; margin:6px 10px 6px 0;
+    }
+    .btn.alt { background:var(--surf); color:var(--text); border:1px solid var(--border-med); }
+    footer { border-top:1px solid var(--border); padding:30px 0 46px; }
+    footer .wrap { display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+    footer a { color:var(--faint); text-decoration:none; font-size:14.5px; }
+    footer a:hover { color:var(--text); }
+    footer .sp { margin-left:auto; color:var(--faint); font-size:14px; }
+    @media (max-width:520px) { footer .sp { margin-left:0; width:100%; } }
+    pre {
+      background:#F1F0EB; border:1px solid var(--border-med); border-radius:12px;
+      padding:14px 16px; overflow-x:auto; font-size:13.5px; line-height:1.5; margin:10px 0 16px;
+      font-family:ui-monospace, SFMono-Regular, Menlo, monospace; color:var(--text);
+    }
+    code { font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.92em; }
+    ol { margin:10px 0 10px 22px; color:var(--muted); }
+    .ask { background:var(--surf); border:1px solid var(--border); border-radius:12px; padding:12px 16px; margin:8px 0; color:var(--text); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="apple-touch-icon.png" alt="">
+    <a class="brand" href="/">Habit Traffic</a>
+    <nav><a href="/">Home</a><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
+  </div>
+</header>
+<main><div class="wrap">
+<h1>Use Habit Traffic with Claude</h1>
+<p class="lede">Talk your habits over with Claude. It reads your habits, their lights, what&rsquo;s due this week and your record, then suggests changes: a new habit, a different how-often, a reminder, a rename, or a whole plan for your week.</p>
+
+<div class="card short">
+  <div class="lights"><span style="background:var(--green)"></span><span style="background:var(--yellow)"></span><span style="background:var(--red)"></span></div>
+  <p><strong>Nothing changes until you say so.</strong> Claude's suggestions wait under <strong>From Claude</strong> in Habit Traffic, on your Mac and your iPhone. Tap Accept, change the numbers first, or Reject.</p>
+</div>
+
+<h2>What you need</h2>
+<ul>
+  <li><strong>Habit Traffic for Mac</strong>: the same app as on your iPhone, on a Mac with Apple silicon, signed in to the same iCloud account.</li>
+  <li><strong>Claude Desktop</strong> or <strong>Claude Code</strong> on that Mac.</li>
+</ul>
+<p>Nothing else: no account, no server, nothing extra to install. Habit Traffic is the connection.</p>
+
+<h2>Connect it</h2>
+<ol>
+  <li>Open Habit Traffic on your Mac and go to <strong>Settings &rsaquo; Use Habit Traffic with Claude</strong>.</li>
+  <li>Click <strong>Copy</strong> beside Claude Desktop or Claude Code. The setup there already has the right path for your Mac.</li>
+  <li><strong>Claude Desktop:</strong> open Settings &rsaquo; Developer &rsaquo; Edit Config, paste it in (inside any servers already there), save, and restart Claude.<br>
+      <strong>Claude Code:</strong> paste the line into Terminal.</li>
+  <li>Ask Claude about your habits. Habit Traffic opens by itself when Claude needs it.</li>
+</ol>
+<p>If Habit Traffic is in your Applications folder, the setup looks like this:</p>
+<h3>Claude Desktop</h3>
+<pre>{
+  "mcpServers": {
+    "habit-traffic": {
+      "command": "/Applications/Habit Traffic.app/Contents/MacOS/Habit Traffic",
+      "args": ["--mcp"]
+    }
+  }
+}</pre>
+<h3>Claude Code</h3>
+<pre>claude mcp add --scope user habit-traffic -- "/Applications/Habit Traffic.app/Contents/MacOS/Habit Traffic" --mcp</pre>
+<p>Other AI apps that take MCP servers work the same way: the command is Habit Traffic's own program, with <code>--mcp</code>.</p>
+
+<h2>Things to ask</h2>
+<div class="ask">&ldquo;What should I do today?&rdquo;</div>
+<div class="ask">&ldquo;How are my habits doing this month?&rdquo;</div>
+<div class="ask">&ldquo;Which habit keeps going red, and what would make it easier?&rdquo;</div>
+<div class="ask">&ldquo;I want to read before bed most nights. Fit it around my other habits.&rdquo;</div>
+<div class="ask">&ldquo;Remind me about stretching in the evening, but only on days it needs me.&rdquo;</div>
+<div class="ask">&ldquo;Archive anything I haven&rsquo;t done in six weeks.&rdquo;</div>
+<p>Apps that list an MCP server&rsquo;s prompts, like Claude Desktop, also offer four ready-made ones from Habit Traffic: a weekly review, what&rsquo;s due today, why a habit keeps going red, and planning a new habit.</p>
+
+<h2>What Claude can do</h2>
+<ul>
+  <li><strong>Read</strong> every habit: how often it asks, today&rsquo;s light, this period so far, streaks and success rate, reminders, which weekdays you tend to do it, up to a year of history, and what&rsquo;s due this week, down to the last day each habit can wait.</li>
+  <li><strong>Read your notes</strong>, what you wrote when you did a habit, so it can see why one is hard. You can turn this off.</li>
+  <li><strong>Suggest</strong> a new habit (in the category it belongs in), a new how-often, a reminder, a new name, a better category for a habit, a new category, a new name, emoji or colour for one you have, or removing one (its habits move, never go), archiving a habit or bringing one back, or several of these as one plan. Each comes with Claude&rsquo;s reason, and a plan can be accepted all at once.</li>
+  <li><strong>Take back</strong> a suggestion you haven&rsquo;t answered.</li>
+  <li><strong>Log a habit for today</strong> when you tell it you did it, only if you turn that on.</li>
+</ul>
+<p>Both switches are in Habit Traffic for Mac, under <strong>Settings &rsaquo; Use Habit Traffic with Claude</strong>: &ldquo;Let Claude read your notes&rdquo; starts on, &ldquo;Let Claude log habits&rdquo; starts off. Apart from logging, Claude never changes anything itself: every change waits under From Claude until you accept it.</p>
+
+<h2>Privacy</h2>
+<p>Habit Traffic still has no server and sends your habits nowhere. Suggestions and your answers travel between your devices through your own iCloud. What Claude reads becomes part of your conversation with Claude, under <a href="https://www.anthropic.com/legal/privacy">Anthropic&rsquo;s privacy policy</a>.</p>
+
+<h2>Something not working?</h2>
+<p><strong>Claude says it can&rsquo;t reach Habit Traffic.</strong> Open Habit Traffic on the Mac once, then ask again. If you moved the app, copy the setup again from Settings: the path changes with it.</p>
+<p><strong>A suggestion isn&rsquo;t on my iPhone.</strong> Both devices need the same iCloud account. It shows on the Mac right away and on the iPhone the next time you open Habit Traffic there.</p>
+<p>Still stuck? <a href="support.html">Support</a> has the email address and the Discord.</p>
+</div></main>
+<footer><div class="wrap">
+  <a href="/">Home</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="support.html">Support</a>
+  <a href="https://discord.gg/UMyVU4ZVkx">Discord</a>
+  <a href="mailto:support@habittraffic.com">support@habittraffic.com</a>
+  <span class="sp">&copy; 2026 Chai Wellness</span>
+</div></footer>
+</body>
+</html>
